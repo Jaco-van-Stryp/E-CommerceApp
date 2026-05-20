@@ -1,4 +1,5 @@
 using E_Commerce.Features.Products.CreateProduct;
+using E_Commerce.Features.Products.DisableProduct;
 using E_Commerce.Features.Products.GetAllProducts;
 
 namespace E_Commerce.Features.Products;
@@ -11,6 +12,7 @@ public static class ProductEndpoints
         var group = app.MapGroup("Products").WithTags("Products").RequireAuthorization();
         group.MapCreateProductEndpoint();
         group.MapGetAllProductsEndpoint();
+        group.MapDisableProductEndpoint();
         return group;
     }
 }
