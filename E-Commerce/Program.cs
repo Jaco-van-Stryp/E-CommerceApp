@@ -5,9 +5,11 @@ using E_Commerce.Services.CurrentUserService;
 using E_Commerce.Services.ExceptionHandling;
 using E_Commerce.Services.JWTTokenService;
 using E_Commerce.Services.PasswordService;
+using E_Commerce.Services.Stripe;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Stripe;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,6 +49,14 @@ builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddScoped<IJwtTokenService, JtwTokenService>();
+
+var stripeOptions =
+    builder.Configuration.GetSection("Stripe").Get<StripeOptions>()
+    ?? throw new InvalidOperationException("Stripe configuration is missing");
+builder.Services.Configure<StripeOptions>(builder.Configuration.GetSection("Stripe"));
+builder.Services.AddSingleton(new StripeClient(stripeOptions.ApiKey));
+builder.Services.AddScoped<IStripeService, StripeService>();
+
 builder.Services.AddProblemDetails();
 var app = builder.Build();
 

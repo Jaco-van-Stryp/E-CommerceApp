@@ -731,3 +731,8 @@ FodyWeavers.xsd
 # Additional files built by Visual Studio
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio,visualstudiocode,rider,angular,aspnetcore,webstorm
+
+# Local app settings (contain secrets: DB passwords, API keys)
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.Local.json
